@@ -1,0 +1,219 @@
+import React, { useEffect, useRef } from 'react';
+import type { OutcomeCode } from '../types';
+
+export type GraphSize = 'sm' | 'md' | 'lg';
+export type GraphDisplayMode = 'formula' | 'outcome';
+export type FormulaCellState = 'W' | 'L' | 'INIT' | 'TIE' | 'PENDING';
+
+export interface CombinedRoundCell {
+  roundNum: number;
+  outcome: OutcomeCode | null;
+  formulaResult: FormulaCellState;
+}
+
+export function buildCombinedCells(
+  outcomeHistory: OutcomeCode[],
+  historyGraph: number[]
+): CombinedRoundCell[] {
+  if (outcomeHistory.length === 0) {
+    if (historyGraph.length === 0) return [];
+    const initCells: CombinedRoundCell[] = Array.from({ length: 6 }, (_, idx) => ({
+      roundNum: idx + 1,
+      outcome: null,
+      formulaResult: 'INIT',
+    }));
+    const graphCells: CombinedRoundCell[] = historyGraph.map((val, idx) => ({
+      roundNum: idx + 7,
+      outcome: null,
+      formulaResult: val === 1 ? 'W' : 'L',
+    }));
+    return [...initCells, ...graphCells];
+  }
+
+  const cells: CombinedRoundCell[] = [];
+  let gIdx = 0;
+
+  for (let i = 0; i < outcomeHistory.length; i++) {
+    const outcome = outcomeHistory[i];
+    let formulaResult: FormulaCellState;
+
+    if (i < 6) {
+      formulaResult = 'INIT';
+    } else if (outcome === 'T') {
+      formulaResult = 'TIE';
+    } else if (gIdx < historyGraph.length) {
+      formulaResult = historyGraph[gIdx] === 1 ? 'W' : 'L';
+      gIdx++;
+    } else {
+      formulaResult = 'PENDING';
+    }
+
+    cells.push({
+      roundNum: i + 1,
+      outcome,
+      formulaResult,
+    });
+  }
+
+  return cells;
+}
+
+interface SixRowGraphProps {
+  outcomeHistory: OutcomeCode[];
+  historyGraph: number[];
+  display: GraphDisplayMode;
+  size?: GraphSize;
+  scrollable?: boolean;
+  maxColumns?: number;
+}
+
+const ROWS_PER_COLUMN = 6;
+
+function renderFormulaStyle(state: FormulaCellState): { label: string; desc: string; cls: string } {
+  switch (state) {
+    case 'W':
+      return {
+        label: 'W',
+        desc: 'ชนะ (Win)',
+        cls: 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50',
+      };
+    case 'L':
+      return {
+        label: 'L',
+        desc: 'แพ้ (Loss)',
+        cls: 'bg-rose-500/25 text-rose-300 border border-rose-500/50',
+      };
+    case 'INIT':
+      return {
+        label: '',
+        desc: 'ช่วงรอข้อมูล 6 ตาแรก (ว่าง)',
+        cls: 'border border-dashed border-slate-800/80 bg-slate-900/25 text-transparent',
+      };
+    case 'TIE':
+      return {
+        label: '-',
+        desc: 'เสมอ (T) — สูตรข้ามตานี้',
+        cls: 'border border-slate-800 bg-slate-900/45 text-slate-500',
+      };
+    default:
+      return {
+        label: '?',
+        desc: 'รอผลสูตร',
+        cls: 'border border-slate-800 bg-slate-900/45 text-slate-500',
+      };
+  }
+}
+
+function renderOutcomeStyle(outcome: OutcomeCode | null): { label: string; desc: string; cls: string } {
+  if (outcome === 'B') {
+    return {
+      label: 'B',
+      desc: 'Banker (B)',
+      cls: 'bg-red-500/25 text-red-300 border border-red-500/50',
+    };
+  }
+  if (outcome === 'P') {
+    return {
+      label: 'P',
+      desc: 'Player (P)',
+      cls: 'bg-blue-500/25 text-blue-300 border border-blue-500/50',
+    };
+  }
+  if (outcome === 'T') {
+    return {
+      label: 'T',
+      desc: 'Tie (T)',
+      cls: 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50',
+    };
+  }
+  return {
+    label: '',
+    desc: 'ไม่มีข้อมูลผลไพ่',
+    cls: 'border border-slate-800/50 bg-slate-900/20 text-transparent',
+  };
+}
+
+export const SixRowGraph: React.FC<SixRowGraphProps> = ({
+  outcomeHistory,
+  historyGraph,
+  display,
+  size = 'sm',
+  scrollable = false,
+  maxColumns = 6,
+}) => {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const cells = buildCombinedCells(outcomeHistory, historyGraph);
+
+  useEffect(() => {
+    if (scrollable && scrollRef.current) {
+      scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
+    }
+  }, [scrollable, cells.length, size]);
+
+  if (cells.length === 0 || (display === 'outcome' && outcomeHistory.length === 0)) {
+    return <span className="text-xs text-slate-600">—</span>;
+  }
+
+  let startIndex = 0;
+  if (!scrollable && maxColumns > 0) {
+    const rem = cells.length % ROWS_PER_COLUMN;
+    const keepCount =
+      rem === 0
+        ? Math.min(cells.length, maxColumns * ROWS_PER_COLUMN)
+        : Math.min(cells.length, (maxColumns - 1) * ROWS_PER_COLUMN + rem);
+    startIndex = cells.length - keepCount;
+  }
+
+  const visible = cells.slice(startIndex);
+  const colCount = Math.ceil(visible.length / ROWS_PER_COLUMN);
+  const totalSlots = colCount * ROWS_PER_COLUMN;
+  const paddingCount = totalSlots - visible.length;
+
+  const sizeConfig =
+    size === 'lg'
+      ? { cell: 'w-7 h-7 text-xs rounded', gap: 'gap-1.5' }
+      : size === 'md'
+      ? { cell: 'w-5 h-5 text-[10px] rounded-xs', gap: 'gap-1' }
+      : { cell: 'w-3.5 h-3.5 text-[9px] rounded-[2px]', gap: 'gap-0.5' };
+
+  const grid = (
+    <div className={`inline-grid grid-rows-6 grid-flow-col ${sizeConfig.gap} align-middle`}>
+      {visible.map((cell) => {
+        const meta =
+          display === 'formula'
+            ? renderFormulaStyle(cell.formulaResult)
+            : renderOutcomeStyle(cell.outcome);
+
+        return (
+          <span
+            key={cell.roundNum}
+            title={`ตาที่ ${cell.roundNum}: ${meta.desc}`}
+            className={`${sizeConfig.cell} flex items-center justify-center font-mono-tabular font-semibold leading-none select-none ${meta.cls}`}
+          >
+            {meta.label}
+          </span>
+        );
+      })}
+      {Array.from({ length: paddingCount }).map((_, idx) => (
+        <span
+          key={`pad-${idx}`}
+          aria-hidden="true"
+          className={`${sizeConfig.cell} border border-slate-800/35 bg-slate-900/15`}
+        />
+      ))}
+    </div>
+  );
+
+  if (scrollable) {
+    return (
+      <div
+        ref={scrollRef}
+        className="rounded border border-slate-800 bg-slate-950/60 p-3 overflow-x-auto"
+      >
+        {grid}
+      </div>
+    );
+  }
+
+  return grid;
+};

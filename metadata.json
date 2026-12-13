@@ -1,0 +1,6 @@
+{
+  "name": "SiriAPI Auto-Monitor",
+  "description": "ระบบดึงข้อมูลอัตโนมัติและตรวจสอบ Limit/โหลดของ API ห้อง Sexy Baccarat และ SA Gaming แบบเรียลไทม์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
