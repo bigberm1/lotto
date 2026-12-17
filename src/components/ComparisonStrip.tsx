@@ -63,12 +63,21 @@ export const ComparisonStrip: React.FC<ComparisonStripProps> = ({
   const visibleCells =
     !scrollable && maxRounds > 0 ? cells.slice(Math.max(0, cells.length - maxRounds)) : cells;
 
-  const sizeCfg =
-    size === 'lg'
+  const sizeCfg = scrollable
+    ? size === 'lg'
       ? { cell: 'w-6 h-6 text-[11px] rounded', gap: 'gap-1', label: 'text-[11px] w-10' }
       : size === 'md'
       ? { cell: 'w-5 h-5 text-[10px] rounded-xs', gap: 'gap-0.5', label: 'text-[10px] w-9' }
-      : { cell: 'w-4 h-4 text-[9px] rounded-[2px]', gap: 'gap-0.5', label: 'text-[9px] w-8' };
+      : { cell: 'w-4 h-4 text-[9px] rounded-[2px]', gap: 'gap-0.5', label: 'text-[9px] w-8' }
+    : size === 'lg'
+    ? { cell: 'w-5 h-5 text-[10px] rounded-xs', gap: 'gap-0.5', label: 'text-[10px] w-9' }
+    : size === 'md'
+    ? { cell: 'w-4 h-4 text-[9px] rounded-[2px]', gap: 'gap-0.5', label: 'text-[9px] w-8' }
+    : {
+        cell: 'w-[13px] h-[13px] sm:w-3.5 sm:h-3.5 text-[8px] sm:text-[8.5px] rounded-[2px]',
+        gap: 'gap-[1.5px]',
+        label: 'text-[8.5px] w-6 sm:w-7',
+      };
 
   const liveSide: 'B' | 'P' | null =
     nextStepLabel === 'BANKER' ? 'B' : nextStepLabel === 'PLAYER' ? 'P' : null;
@@ -153,7 +162,7 @@ export const ComparisonStrip: React.FC<ComparisonStripProps> = ({
           } else if (c.formulaResult === 'TIE') {
             label = '-';
             cls = 'bg-amber-500/20 text-amber-300 border border-amber-500/45';
-            desc = 'เสมอ (นับเป็น LOSS)';
+            desc = 'เสมอ (ไม่นับ/ข้าม)';
           } else if (c.formulaResult === 'PENDING') {
             label = '?';
             desc = 'รออัปเดต';

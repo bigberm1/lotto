@@ -32,20 +32,24 @@ export function buildCombinedCells(
 
   const cells: CombinedRoundCell[] = [];
   let gIdx = 0;
+  let bpSeen = 0;
 
   for (let i = 0; i < outcomeHistory.length; i++) {
     const outcome = outcomeHistory[i];
     let formulaResult: FormulaCellState;
 
-    if (i < 6) {
-      formulaResult = 'INIT';
-    } else if (outcome === 'T') {
-      formulaResult = 'TIE';
-    } else if (gIdx < historyGraph.length) {
-      formulaResult = historyGraph[gIdx] === 1 ? 'W' : 'L';
-      gIdx++;
+    if (outcome === 'T') {
+      formulaResult = bpSeen < 6 ? 'INIT' : 'TIE';
     } else {
-      formulaResult = 'PENDING';
+      bpSeen++;
+      if (bpSeen <= 6) {
+        formulaResult = 'INIT';
+      } else if (gIdx < historyGraph.length) {
+        formulaResult = historyGraph[gIdx] === 1 ? 'W' : 'L';
+        gIdx++;
+      } else {
+        formulaResult = 'PENDING';
+      }
     }
 
     cells.push({
@@ -65,23 +69,31 @@ interface SixRowGraphProps {
   size?: GraphSize;
   scrollable?: boolean;
   maxColumns?: number;
+  showLabels?: boolean;
 }
 
 const ROWS_PER_COLUMN = 6;
 
-function renderFormulaStyle(state: FormulaCellState): { label: string; desc: string; cls: string } {
+function renderFormulaStyle(
+  state: FormulaCellState,
+  showLabels: boolean
+): { label: string; desc: string; cls: string } {
   switch (state) {
     case 'W':
       return {
         label: 'W',
         desc: 'ชนะ (Win)',
-        cls: 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50',
+        cls: showLabels
+          ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50'
+          : 'bg-emerald-500/85 border border-emerald-400/80',
       };
     case 'L':
       return {
         label: 'L',
         desc: 'แพ้ (Loss)',
-        cls: 'bg-rose-500/25 text-rose-300 border border-rose-500/50',
+        cls: showLabels
+          ? 'bg-rose-500/25 text-rose-300 border border-rose-500/50'
+          : 'bg-rose-500/85 border border-rose-400/80',
       };
     case 'INIT':
       return {
@@ -93,7 +105,9 @@ function renderFormulaStyle(state: FormulaCellState): { label: string; desc: str
       return {
         label: '-',
         desc: 'เสมอ (T) — สูตรข้ามตานี้',
-        cls: 'border border-slate-800 bg-slate-900/45 text-slate-500',
+        cls: showLabels
+          ? 'border border-slate-800 bg-slate-900/45 text-slate-500'
+          : 'border border-slate-600/70 bg-slate-700/60',
       };
     default:
       return {
@@ -104,26 +118,35 @@ function renderFormulaStyle(state: FormulaCellState): { label: string; desc: str
   }
 }
 
-function renderOutcomeStyle(outcome: OutcomeCode | null): { label: string; desc: string; cls: string } {
+function renderOutcomeStyle(
+  outcome: OutcomeCode | null,
+  showLabels: boolean
+): { label: string; desc: string; cls: string } {
   if (outcome === 'B') {
     return {
       label: 'B',
       desc: 'Banker (B)',
-      cls: 'bg-red-500/25 text-red-300 border border-red-500/50',
+      cls: showLabels
+        ? 'bg-red-500/25 text-red-300 border border-red-500/50'
+        : 'bg-red-500/85 border border-red-400/80',
     };
   }
   if (outcome === 'P') {
     return {
       label: 'P',
       desc: 'Player (P)',
-      cls: 'bg-blue-500/25 text-blue-300 border border-blue-500/50',
+      cls: showLabels
+        ? 'bg-blue-500/25 text-blue-300 border border-blue-500/50'
+        : 'bg-blue-500/85 border border-blue-400/80',
     };
   }
   if (outcome === 'T') {
     return {
       label: 'T',
       desc: 'Tie (T)',
-      cls: 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50',
+      cls: showLabels
+        ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50'
+        : 'bg-emerald-500/85 border border-emerald-400/80',
     };
   }
   return {
@@ -140,6 +163,7 @@ export const SixRowGraph: React.FC<SixRowGraphProps> = ({
   size = 'sm',
   scrollable = false,
   maxColumns = 6,
+  showLabels = true,
 }) => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const cells = buildCombinedCells(outcomeHistory, historyGraph);
@@ -169,26 +193,31 @@ export const SixRowGraph: React.FC<SixRowGraphProps> = ({
   const totalSlots = colCount * ROWS_PER_COLUMN;
   const paddingCount = totalSlots - visible.length;
 
-  const sizeConfig =
-    size === 'lg'
-      ? { cell: 'w-7 h-7 text-xs rounded', gap: 'gap-1.5' }
+  const sizeConfig = showLabels
+    ? size === 'lg'
+      ? { cell: 'w-8 h-8 text-sm font-extrabold rounded', gap: 'gap-1.5' }
       : size === 'md'
-      ? { cell: 'w-5 h-5 text-[10px] rounded-xs', gap: 'gap-1' }
-      : { cell: 'w-3.5 h-3.5 text-[9px] rounded-[2px]', gap: 'gap-0.5' };
+      ? { cell: 'w-6 h-6 text-xs font-bold rounded-xs', gap: 'gap-1' }
+      : { cell: 'w-5 h-5 text-[11px] font-bold rounded-[2px]', gap: 'gap-1' }
+    : size === 'lg'
+    ? { cell: 'w-6 h-6 text-xs font-bold rounded-[2px]', gap: 'gap-0.5' }
+    : size === 'md'
+    ? { cell: 'w-5 h-5 text-[11px] font-bold rounded-[2px]', gap: 'gap-0.5' }
+    : { cell: 'w-4 h-4 text-[10px] font-bold rounded-[1.5px]', gap: 'gap-0.5' };
 
   const grid = (
     <div className={`inline-grid grid-rows-6 grid-flow-col ${sizeConfig.gap} align-middle`}>
       {visible.map((cell) => {
         const meta =
           display === 'formula'
-            ? renderFormulaStyle(cell.formulaResult)
-            : renderOutcomeStyle(cell.outcome);
+            ? renderFormulaStyle(cell.formulaResult, showLabels)
+            : renderOutcomeStyle(cell.outcome, showLabels);
 
         return (
           <span
             key={cell.roundNum}
             title={`ตาที่ ${cell.roundNum}: ${meta.desc}`}
-            className={`${sizeConfig.cell} flex items-center justify-center font-mono-tabular font-semibold leading-none select-none ${meta.cls}`}
+            className={`${sizeConfig.cell} flex items-center justify-center font-mono-tabular leading-none select-none ${meta.cls}`}
           >
             {meta.label}
           </span>

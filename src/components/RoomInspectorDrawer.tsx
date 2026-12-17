@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, Layers, Maximize2, Minimize2, RefreshCw, X } from 'lucide-react';
-import type { BeadRoadResponse, NormalizedRoomResult, RoomDetailResponse } from '../types';
-import { ComparisonStrip, getRecommendedSide } from './ComparisonStrip';
-import { SixRowGraph, buildCombinedCells, type GraphSize } from './SixRowGraph';
-import { computeAlignedStreakSummary, computeStreakSummary } from '../utils/streakStats';
+import { Check, Copy, Flame, Maximize2, Minimize2, X } from 'lucide-react';
+import type { FormulaSignalSnapshot, NormalizedRoomResult } from '../types';
+import { FORMULA_IDS, FORMULA_METADATA, type FormulaId } from '../formulaEngine';
+import { ComparisonStrip } from './ComparisonStrip';
+import { SixRowGraph, type GraphSize } from './SixRowGraph';
 
 interface RoomInspectorDrawerProps {
   room: NormalizedRoomResult | null;
@@ -16,48 +16,40 @@ export const RoomInspectorDrawer: React.FC<RoomInspectorDrawerProps> = ({
   formula,
   onClose,
 }) => {
-  const [detail, setDetail] = useState<NormalizedRoomResult | null>(room);
-  const [beadRoad, setBeadRoad] = useState<BeadRoadResponse | null>(null);
-  const [loadingBeadRoad, setLoadingBeadRoad] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
   const [copied, setCopied] = useState(false);
   const [zoomLarge, setZoomLarge] = useState(false);
+  const [selectedFormula, setSelectedFormula] = useState<FormulaId>(
+    formula === 2 || formula === 3 ? formula : 1
+  );
 
   useEffect(() => {
-    setDetail(room);
-    setBeadRoad(null);
     setCopied(false);
-  }, [room]);
+    setSelectedFormula(formula === 2 || formula === 3 ? formula : 1);
+  }, [room, formula]);
 
-  if (!room || !detail) return null;
+  if (!room) return null;
 
-  const handleRefreshDetail = async (includeHistory: boolean) => {
-    if (includeHistory) setLoadingBeadRoad(true);
-    else setRefreshing(true);
-    try {
-      const params = new URLSearchParams({
-        formula: String(formula),
-        force: '1',
-        includeHistory: includeHistory ? '1' : '0',
-      });
-      const res = await fetch(`/api/room/${detail.provider}/${detail.room}?${params.toString()}`);
-      if (res.ok) {
-        const json = (await res.json()) as RoomDetailResponse;
-        setDetail(json.result);
-        if (json.beadRoad) {
-          setBeadRoad(json.beadRoad);
-        }
-      }
-    } catch {
-      // Keep existing room snapshot if transient network error occurs
-    } finally {
-      setLoadingBeadRoad(false);
-      setRefreshing(false);
-    }
+  const getFormulaSnap = (f: FormulaId): FormulaSignalSnapshot => {
+    const found = room.formulaSignals?.find((s) => s.formula === f);
+    if (found) return found;
+    return {
+      formula: f,
+      nextStep: room.nextStep,
+      nextStepLabel: room.nextStepLabel,
+      percenWin: room.percenWin,
+      tobCurrent: room.tobCurrent,
+      historyGraph: room.historyGraph,
+      historyStatus: room.historyStatus,
+      isHotRoom: room.isHotRoom,
+    };
   };
 
+  const activeSnap = getFormulaSnap(selectedFormula);
+  const activeMeta = FORMULA_METADATA[selectedFormula];
+  const activeHistoryStatus = activeSnap.historyStatus ?? (selectedFormula === 1 ? room.historyStatus : []);
+
   const handleCopyJson = async () => {
-    const payload = JSON.stringify(detail.rawJson ?? { rawSnippet: detail.rawBodySnippet }, null, 2);
+    const payload = JSON.stringify(room.rawJson ?? { rawSnippet: room.rawBodySnippet }, null, 2);
     try {
       await navigator.clipboard.writeText(payload);
       setCopied(true);
@@ -67,13 +59,18 @@ export const RoomInspectorDrawer: React.FC<RoomInspectorDrawerProps> = ({
     }
   };
 
-  const wins = detail.historyGraph.filter((v) => v === 1).length;
-  const losses = detail.historyGraph.filter((v) => v === 0).length;
-  const graphStreaks = computeAlignedStreakSummary(detail);
-  const statusStreaks = computeStreakSummary(
-    detail.historyStatus,
-    (r) => String(r.status).toLowerCase() === 'win'
-  );
+  const rawList = room.rawResults && room.rawResults.length > 0
+    ? room.rawResults
+    : room.outcomeHistory;
+  const bCount = room.outcomeHistory.filter((o) => o === 'B').length;
+  const pCount = room.outcomeHistory.filter((o) => o === 'P').length;
+  const tCount = room.outcomeHistory.filter((o) => o === 'T').length;
+  const specialCounts = {
+    B6: rawList.filter((c) => c === 'B6').length,
+    BP: rawList.filter((c) => c === 'BP').length,
+    P7: rawList.filter((c) => c === 'P7').length,
+    PP: rawList.filter((c) => c === 'PP').length,
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-[2px]" onClick={onClose}>
@@ -83,26 +80,16 @@ export const RoomInspectorDrawer: React.FC<RoomInspectorDrawerProps> = ({
         } bg-[#0F172A] border-l border-slate-800 h-full overflow-y-auto p-5 space-y-5 shadow-2xl transition-[max-width] duration-150`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-800">
-          <div>
-            <p className="text-xs text-slate-400 font-mono-tabular">
-              {detail.provider === 'sexy' ? 'Sexy Baccarat' : 'SA Gaming'} · {detail.endpointPath}?room=
-              {detail.room}
-            </p>
-            <h3 className="text-lg font-semibold text-slate-100 mt-0.5">
-              ห้อง #{String(detail.room).padStart(2, '0')} ({detail.tableLabel})
-            </h3>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => handleRefreshDetail(false)}
-              disabled={refreshing}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-xs text-slate-200 whitespace-nowrap disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-              ดึงใหม่ทันที
-            </button>
+        <div className="space-y-2 pb-4 border-b border-slate-800">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs text-slate-400 font-mono-tabular">
+                SA Gaming · {room.endpointPath} · {room.tableCode ?? `#${room.room}`}
+              </p>
+              <h3 className="text-lg font-semibold text-slate-100 mt-0.5">
+                {room.tableLabel}
+              </h3>
+            </div>
             <button
               type="button"
               onClick={onClose}
@@ -115,368 +102,257 @@ export const RoomInspectorDrawer: React.FC<RoomInspectorDrawerProps> = ({
         </div>
 
         {/* Summary Metrics */}
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div className="rounded border border-slate-800 bg-slate-900/50 p-2.5">
-            <span className="text-[11px] text-slate-400 block">สัญญาณ</span>
-            <span className="text-sm font-semibold font-mono-tabular text-slate-100 mt-0.5 block">
-              {detail.nextStepLabel}
+            <span className="text-[11px] text-slate-400 block">สถานะห้อง</span>
+            <span className="text-sm font-semibold text-slate-100 mt-0.5 block">
+              {room.lobbyStatus || (room.statusRoom === '0' ? 'สับไพ่' : 'เปิดให้บริการ')}
             </span>
           </div>
           <div className="rounded border border-slate-800 bg-slate-900/50 p-2.5">
-            <span className="text-[11px] text-slate-400 block">Winrate</span>
-            <span className="text-sm font-semibold font-mono-tabular text-emerald-400 mt-0.5 block">
-              {detail.percenWin !== null ? `${detail.percenWin}%` : '—'}
+            <span className="text-[11px] text-slate-400 block">เวลานับถอยหลัง</span>
+            <span className="text-sm font-semibold font-mono-tabular text-amber-300 mt-0.5 block">
+              {room.timeleftSec !== null && room.timeleftSec !== undefined ? `${room.timeleftSec} วิ` : '—'}
             </span>
           </div>
           <div className="rounded border border-slate-800 bg-slate-900/50 p-2.5">
-            <span className="text-[11px] text-slate-400 block">ทบไม้</span>
-            <span className="text-sm font-semibold font-mono-tabular text-slate-100 mt-0.5 block">
-              {detail.tobCurrent !== null ? `${detail.tobCurrent} / 3` : '—'}
+            <span className="text-[11px] text-slate-400 block">จำนวนตา</span>
+            <span className="text-sm font-semibold font-mono-tabular text-cyan-300 mt-0.5 block">
+              {room.outcomeHistory.length} ตา
             </span>
           </div>
           <div className="rounded border border-slate-800 bg-slate-900/50 p-2.5">
-            <span className="text-[11px] text-slate-400 block">HTTP / เวลา</span>
-            <span className="text-sm font-semibold font-mono-tabular text-sky-400 mt-0.5 block">
-              {detail.httpStatus} · {detail.latencyMs}ms
+            <span className="text-[11px] text-slate-400 block">
+              ทำนายสูตร {selectedFormula}
+            </span>
+            <div className="mt-0.5 flex items-center gap-1.5">
+              <span
+                className={`text-sm font-bold ${
+                  activeSnap.nextStepLabel === 'BANKER'
+                    ? 'text-rose-400'
+                    : activeSnap.nextStepLabel === 'PLAYER'
+                    ? 'text-sky-400'
+                    : activeSnap.nextStepLabel === 'SHUFFLE'
+                    ? 'text-amber-400'
+                    : 'text-slate-300'
+                }`}
+              >
+                {activeSnap.nextStepLabel}
+              </span>
+              {activeSnap.nextStep !== null && activeSnap.nextStep !== '-' && (
+                <span className="text-[10px] px-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono-tabular">
+                  {activeSnap.nextStep}
+                </span>
+              )}
+            </div>
+            <span className="text-[11px] text-slate-400 font-mono-tabular">
+              Win {activeSnap.percenWin ?? 0}% · ทบ {activeSnap.tobCurrent ?? 0}/3
             </span>
           </div>
         </div>
 
-        {detail.error && (
-          <div className="rounded border border-amber-500/40 bg-amber-950/20 px-3 py-2 text-xs text-amber-300">
-            หมายเหตุจาก Proxy: {detail.error}
-          </div>
-        )}
-
-        {/* Streak Summary Strip */}
-        <section className="space-y-1.5">
-          <h4 className="text-xs font-semibold text-slate-200">
-            สถิติ Win / Loss ติดต่อกันย้อนหลังของห้องนี้
-          </h4>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-2.5">
-              <span className="text-[11px] text-slate-400 block">ชนะติดสูงสุด (รายตา)</span>
-              <span className="font-mono-tabular font-semibold text-emerald-400 mt-0.5 block">
-                {graphStreaks.maxWinStreak} ตา{' '}
-                <span className="text-[11px] font-normal text-slate-400">
-                  (เฉลี่ย {graphStreaks.avgWinStreak})
-                </span>
-              </span>
-            </div>
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-2.5">
-              <span className="text-[11px] text-slate-400 block">แพ้ติดสูงสุด (รายตา)</span>
-              <span className="font-mono-tabular font-semibold text-rose-400 mt-0.5 block">
-                {graphStreaks.maxLossStreak} ตา{' '}
-                <span className="text-[11px] font-normal text-slate-400">
-                  (เฉลี่ย {graphStreaks.avgLossStreak})
-                </span>
-              </span>
-            </div>
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-2.5">
-              <span className="text-[11px] text-slate-400 block">รอบทบ WIN ติด</span>
-              <span className="font-mono-tabular font-semibold text-sky-400 mt-0.5 block">
-                {statusStreaks.maxWinStreak} รอบ
-              </span>
-            </div>
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-2.5">
-              <span className="text-[11px] text-slate-400 block">รอบทบ LOSS ติด</span>
-              <span className="font-mono-tabular font-semibold text-amber-300 mt-0.5 block">
-                {statusStreaks.maxLossStreak} รอบ
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Separate Aligned 6-Row Graphs */}
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <h4 className="font-semibold text-slate-200">
-              กราฟเปรียบเทียบแบบตรงลำดับ (เรียงบนลงล่าง คอลัมน์ละ 6 ตา)
+        {/* Formula 1-3 Selector & Metrics */}
+        <section className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-xs font-semibold text-slate-200">
+              ผลวิเคราะห์สูตร 1–3 (Local Engine)
             </h4>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setZoomLarge((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-[11px] text-slate-200 whitespace-nowrap"
-              >
-                {zoomLarge ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
-                {zoomLarge ? 'ขนาดปกติ' : 'ขยายใหญ่'}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleRefreshDetail(true)}
-                disabled={loadingBeadRoad}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-[11px] text-sky-300 whitespace-nowrap disabled:opacity-50"
-              >
-                <Layers className="w-3 h-3" />
-                {loadingBeadRoad ? 'กำลังอัปเดต...' : 'รีเฟรชผลไพ่'}
-              </button>
+            <div className="inline-flex rounded border border-slate-700/80 bg-slate-900/70 p-0.5 text-xs">
+              {FORMULA_IDS.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setSelectedFormula(f)}
+                  className={`px-2.5 py-1 rounded-xs font-mono-tabular transition-colors ${
+                    selectedFormula === f
+                      ? 'bg-sky-600 text-white font-semibold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  สูตร {f}
+                </button>
+              ))}
             </div>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {FORMULA_IDS.map((f) => {
+              const snap = getFormulaSnap(f);
+              const meta = FORMULA_METADATA[f];
+              const isSelected = selectedFormula === f;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setSelectedFormula(f)}
+                  className={`text-left rounded border p-2.5 transition-colors ${
+                    isSelected
+                      ? 'border-sky-500/80 bg-sky-950/30'
+                      : 'border-slate-800 bg-slate-900/40 hover:bg-slate-800/50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-xs font-bold text-slate-200">
+                      สูตร {f}: {meta.shortName}
+                    </span>
+                    {snap.isHotRoom && (
+                      <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    )}
+                  </div>
+                  <div className="mt-1 flex items-center justify-between text-xs font-mono-tabular">
+                    <span
+                      className={`font-bold ${
+                        snap.nextStepLabel === 'BANKER'
+                          ? 'text-rose-400'
+                          : snap.nextStepLabel === 'PLAYER'
+                          ? 'text-sky-400'
+                          : 'text-slate-400'
+                      }`}
+                    >
+                      {snap.nextStepLabel}
+                      {snap.nextStep !== null && snap.nextStep !== '-' ? ` (${snap.nextStep})` : ''}
+                    </span>
+                    <span className="text-slate-300">
+                      {snap.percenWin ?? 0}% · ทบ {snap.tobCurrent ?? 0}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-[11px] text-slate-400 bg-slate-900/40 rounded border border-slate-800/80 px-3 py-1.5">
+            <strong className="text-slate-200">{activeMeta.name}</strong> — {activeMeta.description}
+          </p>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-300">
-                1. กราฟผลสูตร Win / Loss (เว้น 6 ตาแรก & เสมอ ตรงแถวกับผลไพ่ — {detail.historyGraph.length} ตา)
-              </span>
-              <span className="text-slate-400 font-mono-tabular">
-                ชนะ {wins} · แพ้ {losses}
-              </span>
+            <div className="text-xs text-slate-300 font-medium">
+              ตารางเทียบผลสูตร {selectedFormula} กับผลจริง
             </div>
-            {detail.historyGraph.length > 0 || detail.outcomeHistory.length > 0 ? (
+            <ComparisonStrip
+              outcomeHistory={room.outcomeHistory}
+              historyGraph={activeSnap.historyGraph}
+              nextStepLabel={activeSnap.nextStepLabel}
+              statusRoom={room.statusRoom}
+              size={(zoomLarge ? 'lg' : 'md') as GraphSize}
+              scrollable
+            />
+          </div>
+
+          {activeSnap.historyGraph.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="text-xs text-slate-300 font-medium">
+                กราฟสถิติชนะ/แพ้ (W/L) สูตร {selectedFormula} ({activeSnap.historyGraph.length} ตา)
+              </div>
               <SixRowGraph
-                outcomeHistory={detail.outcomeHistory}
-                historyGraph={detail.historyGraph}
+                outcomeHistory={room.outcomeHistory}
+                historyGraph={activeSnap.historyGraph}
                 display="formula"
                 size={(zoomLarge ? 'lg' : 'md') as GraphSize}
                 scrollable
               />
-            ) : (
-              <p className="text-xs text-slate-500">ไม่มีข้อมูลกราฟสูตรสำหรับห้องนี้</p>
-            )}
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-300">
-                2. กราฟผลที่ออกจากเว็บจริง B / P / T ({detail.outcomeHistory.length} ตา)
-              </span>
-              <span className="font-mono-tabular text-slate-400">
-                <span className="text-red-400">
-                  B {detail.outcomeHistory.filter((o) => o === 'B').length}
-                </span>{' '}
-                ·{' '}
-                <span className="text-blue-400">
-                  P {detail.outcomeHistory.filter((o) => o === 'P').length}
-                </span>{' '}
-                ·{' '}
-                <span className="text-emerald-400">
-                  T {detail.outcomeHistory.filter((o) => o === 'T').length}
-                </span>
-              </span>
             </div>
-            {detail.outcomeHistory.length > 0 ? (
-              <SixRowGraph
-                outcomeHistory={detail.outcomeHistory}
-                historyGraph={detail.historyGraph}
-                display="outcome"
-                size={(zoomLarge ? 'lg' : 'md') as GraphSize}
-                scrollable
-              />
-            ) : (
-              <p className="text-xs text-slate-500">
-                ยังไม่มีผลไพ่สำหรับห้องนี้ (กด "รีเฟรชผลไพ่" เพื่อดึงข้อมูลตรง)
-              </p>
-            )}
-            {beadRoad && (
-              <p className="text-[11px] text-slate-400 font-mono-tabular">
-                อัปเดตจาก {detail.provider === 'sexy' ? 'get-sexy.php' : 'get-sagame.php'} · HTTP{' '}
-                {beadRoad.httpStatus} · {beadRoad.latencyMs}ms · {beadRoad.items.length} รายการ
-                {beadRoad.error ? ` · ${beadRoad.error}` : ''}
-              </p>
-            )}
-          </div>
+          )}
+
+          {activeHistoryStatus.length > 0 && (
+            <div className="space-y-1">
+              <div className="text-[11px] text-slate-400">
+                รอบปิดไม้ทบ (historyStatus: {activeHistoryStatus.length} รอบ)
+              </div>
+              <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto rounded border border-slate-800 bg-slate-950/60 p-2">
+                {activeHistoryStatus.map((st, idx) => (
+                  <span
+                    key={idx}
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono-tabular border ${
+                      st.status === 'win'
+                        ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                        : 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                    }`}
+                  >
+                    {st.status === 'win' ? `W(ทบ${st.tob})` : 'L(-)'}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
-        {/* System Recommendation vs Actual Outcome Comparison */}
-        <section className="space-y-2.5">
-          {(() => {
-            const cells = buildCombinedCells(detail.outcomeHistory, detail.historyGraph);
-            const analyzed = cells.filter((c) => c.formulaResult !== 'INIT');
-            const winCount = analyzed.filter((c) => c.formulaResult === 'W').length;
-            const lossCount = analyzed.filter((c) => c.formulaResult === 'L').length;
-            const tieCount = analyzed.filter((c) => c.formulaResult === 'TIE').length;
-            const hasLiveNext =
-              detail.statusRoom === '1' &&
-              (detail.nextStepLabel === 'PLAYER' || detail.nextStepLabel === 'BANKER');
+        {/* Special Counts */}
+        <div className="rounded border border-slate-800 bg-slate-900/40 px-3 py-2 flex flex-wrap items-center gap-3 text-xs font-mono-tabular">
+          <span className="text-red-400 font-semibold">B: {bCount}</span>
+          <span className="text-blue-400 font-semibold">P: {pCount}</span>
+          <span className="text-emerald-400 font-semibold">T: {tCount}</span>
+          <span className="text-slate-700">|</span>
+          <span className="text-slate-400">BP (Banker Pair): {specialCounts.BP}</span>
+          <span className="text-slate-400">PP (Player Pair): {specialCounts.PP}</span>
+          <span className="text-slate-400">B6: {specialCounts.B6}</span>
+          <span className="text-slate-400">P7: {specialCounts.P7}</span>
+        </div>
 
-            const renderSidePill = (side: 'B' | 'P' | 'T' | null) => {
-              if (side === 'B') {
-                return (
-                  <span className="inline-flex items-center justify-center w-6 h-5 rounded bg-red-500/25 border border-red-500/50 text-red-300 font-semibold font-mono-tabular text-[11px]">
-                    B
-                  </span>
-                );
-              }
-              if (side === 'P') {
-                return (
-                  <span className="inline-flex items-center justify-center w-6 h-5 rounded bg-blue-500/25 border border-blue-500/50 text-blue-300 font-semibold font-mono-tabular text-[11px]">
-                    P
-                  </span>
-                );
-              }
-              if (side === 'T') {
-                return (
-                  <span className="inline-flex items-center justify-center w-6 h-5 rounded bg-emerald-500/25 border border-emerald-500/50 text-emerald-300 font-semibold font-mono-tabular text-[11px]">
-                    T
-                  </span>
-                );
-              }
-              return <span className="text-slate-500 font-mono-tabular">—</span>;
-            };
-
-            return (
-              <>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <h4 className="font-semibold text-slate-200">
-                    เปรียบเทียบรายตา 3 แถว: ระบบ (P/B) · ผลออก (P/B/T) · ผลเทียบ
-                  </h4>
-                  {analyzed.length > 0 && (
-                    <span className="font-mono-tabular text-slate-400">
-                      ถูก <span className="text-emerald-400">{winCount}</span> · ผิด{' '}
-                      <span className="text-rose-400">{lossCount}</span>
-                      {tieCount > 0 && (
-                        <>
-                          {' '}
-                          · เสมอ <span className="text-amber-300">{tieCount}</span>
-                        </>
-                      )}
-                    </span>
-                  )}
-                </div>
-
-                {cells.length > 0 || hasLiveNext ? (
-                  <>
-                    <ComparisonStrip
-                      outcomeHistory={detail.outcomeHistory}
-                      historyGraph={detail.historyGraph}
-                      nextStepLabel={detail.nextStepLabel}
-                      statusRoom={detail.statusRoom}
-                      size={(zoomLarge ? 'lg' : 'md') as GraphSize}
-                      scrollable
-                    />
-
-                    <div className="rounded border border-slate-800 overflow-hidden max-h-64 overflow-y-auto">
-                      <table className="w-full text-xs text-left">
-                        <thead className="bg-slate-900/95 text-slate-400 border-b border-slate-800 sticky top-0">
-                          <tr>
-                            <th className="py-2 px-3 font-medium whitespace-nowrap">ตาที่</th>
-                            <th className="py-2 px-3 font-medium whitespace-nowrap">ระบบ</th>
-                            <th className="py-2 px-3 font-medium whitespace-nowrap">ผลออก</th>
-                            <th className="py-2 px-3 font-medium text-right whitespace-nowrap">
-                              ผลเทียบ
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-800/60">
-                          {hasLiveNext && (
-                            <tr className="bg-sky-950/25">
-                              <td className="py-1.5 px-3 font-mono-tabular text-sky-300 font-medium whitespace-nowrap">
-                                ตาที่ {cells.length + 1}{' '}
-                                <span className="text-[10px] text-sky-400">(ถัดไป)</span>
-                              </td>
-                              <td className="py-1.5 px-3 whitespace-nowrap">
-                                {renderSidePill(detail.nextStepLabel === 'BANKER' ? 'B' : 'P')}
-                              </td>
-                              <td className="py-1.5 px-3 text-slate-400 font-mono-tabular whitespace-nowrap">
-                                ?
-                              </td>
-                              <td className="py-1.5 px-3 text-right font-mono-tabular text-sky-300 whitespace-nowrap">
-                                รอผล
-                              </td>
-                            </tr>
-                          )}
-
-                          {[...cells].reverse().map((cell, idx) => {
-                            const rec = getRecommendedSide(cell);
-                            const isLatest = idx === 0;
-                            return (
-                              <tr
-                                key={cell.roundNum}
-                                className={cell.formulaResult === 'INIT' ? 'bg-slate-900/20' : ''}
-                              >
-                                <td className="py-1.5 px-3 font-mono-tabular text-slate-400 whitespace-nowrap">
-                                  #{cell.roundNum}
-                                  {isLatest && (
-                                    <span className="ml-1.5 text-[10px] text-slate-300">(ล่าสุด)</span>
-                                  )}
-                                </td>
-                                <td className="py-1.5 px-3 whitespace-nowrap">
-                                  {cell.formulaResult === 'INIT' || cell.formulaResult === 'TIE' ? (
-                                    <span className="text-slate-500 font-mono-tabular">-</span>
-                                  ) : cell.formulaResult === 'PENDING' ? (
-                                    <span className="text-slate-500 font-mono-tabular">?</span>
-                                  ) : (
-                                    renderSidePill(rec)
-                                  )}
-                                </td>
-                                <td className="py-1.5 px-3 whitespace-nowrap">
-                                  {renderSidePill(cell.outcome)}
-                                </td>
-                                <td className="py-1.5 px-3 text-right font-mono-tabular whitespace-nowrap">
-                                  {cell.formulaResult === 'W' ? (
-                                    <span className="text-emerald-400 font-semibold">✓ ถูก</span>
-                                  ) : cell.formulaResult === 'L' ? (
-                                    <span className="text-rose-400 font-semibold">✕ ผิด</span>
-                                  ) : cell.formulaResult === 'TIE' ? (
-                                    <span className="text-amber-300 font-medium">- เสมอ</span>
-                                  ) : cell.formulaResult === 'INIT' ? (
-                                    <span className="text-slate-500">-</span>
-                                  ) : (
-                                    <span className="text-slate-400">?</span>
-                                  )}
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-                  </>
-                ) : (
-                  <p className="text-xs text-slate-500">
-                    ยังไม่มีข้อมูลเปรียบเทียบรายตา (กด &quot;รีเฟรชผลไพ่&quot; เพื่อดึงข้อมูล)
-                  </p>
-                )}
-              </>
-            );
-          })()}
-        </section>
-
-        {/* History Status Table */}
+        {/* 6-Row Bead Road Graph */}
         <section className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center justify-between text-xs">
             <h4 className="font-semibold text-slate-200">
-              ประวัติรอบทบไม้ (history_status: {detail.historyStatus.length} รอบ)
+              กราฟผลที่ออกจริง 6 แถว B / P / T ({room.outcomeHistory.length} ตา)
             </h4>
-            {detail.historyStatus.length > 0 && (
-              <span className="font-mono-tabular text-slate-400">
-                WIN {detail.historyStatus.filter((r) => String(r.status).toLowerCase() === 'win').length} · LOSS{' '}
-                {detail.historyStatus.filter((r) => String(r.status).toLowerCase() !== 'win').length}
-              </span>
-            )}
+            <button
+              type="button"
+              onClick={() => setZoomLarge((prev) => !prev)}
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-[11px] text-slate-200"
+            >
+              {zoomLarge ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+              {zoomLarge ? 'ขนาดปกติ' : 'ขยายใหญ่'}
+            </button>
           </div>
-          <p className="text-[11px] text-slate-400 leading-relaxed">
-            นับเป็น <strong className="text-slate-300">รอบทบ</strong> (เรียงจากล่าสุดลงไปเก่าสุด): ชนะทันที = ไม้ที่ 0 · ชนะตอนทบ = ไม้ที่ 1–3 · จะขึ้น{' '}
-            <span className="text-rose-400">LOSS</span> ต่อเมื่อผิดติดกันครบ 4 ไม้ (0, 1, 2, 3)
-          </p>
-          {detail.historyStatus.length > 0 ? (
-            <div className="rounded border border-slate-800 overflow-hidden max-h-72 overflow-y-auto">
+          {room.outcomeHistory.length > 0 ? (
+            <SixRowGraph
+              outcomeHistory={room.outcomeHistory}
+              historyGraph={[]}
+              display="outcome"
+              size={(zoomLarge ? 'lg' : 'md') as GraphSize}
+              scrollable
+            />
+          ) : (
+            <p className="text-xs text-slate-500">ยังไม่มีผลไพ่สำหรับห้องนี้</p>
+          )}
+        </section>
+
+        {/* Round-by-Round Table */}
+        <section className="space-y-2">
+          <h4 className="text-xs font-semibold text-slate-200">
+            ลำดับผลไพ่รายตา (เรียงจากล่าสุดลงไปเก่าสุด)
+          </h4>
+          {rawList.length > 0 ? (
+            <div className="rounded border border-slate-800 overflow-hidden max-h-60 overflow-y-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-900/90 text-slate-400 border-b border-slate-800 sticky top-0">
+                <thead className="bg-slate-900/95 text-slate-400 border-b border-slate-800 sticky top-0">
                   <tr>
-                    <th className="py-2 px-3 font-medium">รอบทบที่</th>
-                    <th className="py-2 px-3 font-medium">ผลลัพธ์</th>
-                    <th className="py-2 px-3 font-medium text-right">จบที่ไม้ (tob)</th>
+                    <th className="py-2 px-3 font-medium">ตาที่</th>
+                    <th className="py-2 px-3 font-medium">ผลละเอียด</th>
+                    <th className="py-2 px-3 font-medium text-right">กลุ่มหลัก</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60">
-                  {[...detail.historyStatus].reverse().map((row, idx, arr) => {
-                    const roundNo = arr.length - idx;
-                    const isWin = String(row.status).toLowerCase() === 'win';
+                <tbody className="divide-y divide-slate-800/60 font-mono-tabular">
+                  {[...rawList].reverse().map((code, idx) => {
+                    const roundNo = rawList.length - idx;
+                    const mainSide = code.startsWith('B') ? 'B' : code.startsWith('P') ? 'P' : 'T';
                     return (
                       <tr key={roundNo}>
-                        <td className="py-1.5 px-3 font-mono-tabular text-slate-400">
-                          รอบที่ {roundNo}
+                        <td className="py-1.5 px-3 text-slate-400">
+                          #{roundNo}
                           {idx === 0 && <span className="ml-1.5 text-[10px] text-sky-400">(ล่าสุด)</span>}
                         </td>
-                        <td className="py-1.5 px-3">
-                          <span className={isWin ? 'text-emerald-400 font-medium' : 'text-rose-400 font-medium'}>
-                            {String(row.status).toUpperCase()}
-                          </span>
-                        </td>
-                        <td className="py-1.5 px-3 text-right font-mono-tabular text-slate-200">
-                          {row.tob === '-' ? 'แพ้ครบ 4 ไม้ (-)' : row.tob === 0 || row.tob === '0' ? 'ไม้ที่ 0 (ไม้แรก)' : `ไม้ที่ ${row.tob}`}
+                        <td className="py-1.5 px-3 font-semibold text-slate-200">{code}</td>
+                        <td
+                          className={`py-1.5 px-3 text-right font-semibold ${
+                            mainSide === 'B'
+                              ? 'text-red-400'
+                              : mainSide === 'P'
+                              ? 'text-blue-400'
+                              : 'text-emerald-400'
+                          }`}
+                        >
+                          {mainSide === 'B' ? 'BANKER (B)' : mainSide === 'P' ? 'PLAYER (P)' : 'TIE (T)'}
                         </td>
                       </tr>
                     );
@@ -485,14 +361,14 @@ export const RoomInspectorDrawer: React.FC<RoomInspectorDrawerProps> = ({
               </table>
             </div>
           ) : (
-            <p className="text-xs text-slate-500">ไม่มีรายการ history_status</p>
+            <p className="text-xs text-slate-500">ไม่มีรายการผลไพ่</p>
           )}
         </section>
 
         {/* Raw JSON */}
         <section className="space-y-2">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold text-slate-200">Raw JSON Response</h4>
+            <h4 className="text-xs font-semibold text-slate-200">Raw Lobby Payload</h4>
             <button
               type="button"
               onClick={handleCopyJson}
@@ -503,9 +379,9 @@ export const RoomInspectorDrawer: React.FC<RoomInspectorDrawerProps> = ({
             </button>
           </div>
           <pre className="rounded border border-slate-800 bg-slate-950 p-3 text-[11px] font-mono-tabular text-slate-300 overflow-x-auto max-h-60">
-            {detail.rawJson
-              ? JSON.stringify(detail.rawJson, null, 2)
-              : detail.rawBodySnippet || '(Empty response body)'}
+            {room.rawJson
+              ? JSON.stringify(room.rawJson, null, 2)
+              : room.rawBodySnippet || '(Empty)'}
           </pre>
         </section>
       </aside>

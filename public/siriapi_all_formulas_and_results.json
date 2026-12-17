@@ -1,0 +1,4931 @@
+{
+  "exportedAt": "2026-12-16T12:21:04.423Z",
+  "source": "https://siriapi.com/sagame",
+  "totalRooms": 8,
+  "formulasCount": 5,
+  "description": "ข้อมูลผลทั้งหมดและสูตร 1 ถึง 5 ของทุกห้อง SA Gaming (Table 1-8 / D01-D08) จากระบบ SiriAPI ดั้งเดิม",
+  "data": {
+    "room_1": {
+      "room": 1,
+      "formulas": {
+        "formula_1": {
+          "status_room": "1",
+          "next_step": 2,
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "tob_current": 0,
+          "history_graph": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "percen_win": 96
+        },
+        "formula_2": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 95
+        },
+        "formula_3": {
+          "status_room": "1",
+          "next_step": 2,
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 2
+            }
+          ],
+          "tob_current": 1,
+          "history_graph": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "percen_win": 100
+        },
+        "formula_4": {
+          "status_room": "1",
+          "next_step": 2,
+          "tob_current": 1,
+          "history_graph": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 100
+        },
+        "formula_5": {
+          "status_room": "1",
+          "next_step": 2,
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 2
+            }
+          ],
+          "tob_current": 1,
+          "history_graph": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "percen_win": 100
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2602291",
+          "result": "P",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2602292",
+          "result": "B",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2602293",
+          "result": "P",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2602294",
+          "result": "B",
+          "col": "4",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2602295",
+          "result": "B",
+          "col": "5",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2602296",
+          "result": "B",
+          "col": "6",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2602297",
+          "result": "B",
+          "col": "7",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2602298",
+          "result": "P",
+          "col": "8",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2602299",
+          "result": "B",
+          "col": "9",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2602300",
+          "result": "B",
+          "col": "10",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2602301",
+          "result": "P",
+          "col": "11",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2602302",
+          "result": "B",
+          "col": "12",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2602303",
+          "result": "B",
+          "col": "13",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2602304",
+          "result": "T",
+          "col": "14",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2602305",
+          "result": "B",
+          "col": "15",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2602306",
+          "result": "B",
+          "col": "16",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2602307",
+          "result": "B",
+          "col": "17",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2602308",
+          "result": "B",
+          "col": "18",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2602309",
+          "result": "T",
+          "col": "19",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2602310",
+          "result": "P",
+          "col": "20",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2602311",
+          "result": "B",
+          "col": "21",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2602312",
+          "result": "B",
+          "col": "22",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2602313",
+          "result": "P",
+          "col": "23",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2602314",
+          "result": "P",
+          "col": "24",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2602315",
+          "result": "B",
+          "col": "25",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2602316",
+          "result": "B",
+          "col": "26",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2602317",
+          "result": "P",
+          "col": "27",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2602318",
+          "result": "B",
+          "col": "28",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2602319",
+          "result": "B",
+          "col": "29",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2602320",
+          "result": "P",
+          "col": "30",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2602321",
+          "result": "B",
+          "col": "31",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2602322",
+          "result": "B",
+          "col": "32",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2602323",
+          "result": "B",
+          "col": "33",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2602324",
+          "result": "P",
+          "col": "34",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2602325",
+          "result": "P",
+          "col": "35",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2602326",
+          "result": "T",
+          "col": "36",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2602327",
+          "result": "P",
+          "col": "37",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2602328",
+          "result": "P",
+          "col": "38",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2602329",
+          "result": "B",
+          "col": "39",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2602330",
+          "result": "B",
+          "col": "40",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2602331",
+          "result": "P",
+          "col": "41",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2602332",
+          "result": "B",
+          "col": "42",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2602333",
+          "result": "T",
+          "col": "43",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2602334",
+          "result": "P",
+          "col": "44",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2602335",
+          "result": "P",
+          "col": "45",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2602336",
+          "result": "B",
+          "col": "46",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2602337",
+          "result": "B",
+          "col": "47",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2602338",
+          "result": "B",
+          "col": "48",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2602339",
+          "result": "P",
+          "col": "49",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2602340",
+          "result": "B",
+          "col": "50",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2602341",
+          "result": "T",
+          "col": "51",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2602342",
+          "result": "B",
+          "col": "52",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2602343",
+          "result": "B",
+          "col": "53",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2602344",
+          "result": "T",
+          "col": "54",
+          "row": "2",
+          "date": "2026-12-16 13:09:17"
+        },
+        {
+          "id_sa_game": "2602345",
+          "result": "T",
+          "col": "55",
+          "row": "2",
+          "date": "2026-12-16 13:09:17"
+        }
+      ]
+    },
+    "room_2": {
+      "room": 2,
+      "formulas": {
+        "formula_1": {
+          "status_room": "1",
+          "next_step": "2",
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "tob_current": 1,
+          "history_graph": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "percen_win": 91
+        },
+        "formula_2": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 100
+        },
+        "formula_3": {
+          "status_room": "1",
+          "next_step": "2",
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "tob_current": 1,
+          "history_graph": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "percen_win": 85
+        },
+        "formula_4": {
+          "status_room": "1",
+          "next_step": "2",
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            }
+          ],
+          "tob_current": 0,
+          "history_graph": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "percen_win": 86
+        },
+        "formula_5": {
+          "status_room": "1",
+          "next_step": "2",
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "tob_current": 0,
+          "history_graph": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "percen_win": 87
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2553038",
+          "result": "P",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2553039",
+          "result": "P",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2553040",
+          "result": "T",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2553041",
+          "result": "P",
+          "col": "4",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2553042",
+          "result": "P",
+          "col": "5",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2553043",
+          "result": "B",
+          "col": "6",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2553044",
+          "result": "B",
+          "col": "7",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2553045",
+          "result": "P",
+          "col": "8",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2553046",
+          "result": "B",
+          "col": "9",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2553047",
+          "result": "T",
+          "col": "10",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2553048",
+          "result": "B",
+          "col": "11",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2553049",
+          "result": "B",
+          "col": "12",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553050",
+          "result": "B",
+          "col": "13",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553051",
+          "result": "B",
+          "col": "14",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553052",
+          "result": "B",
+          "col": "15",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553053",
+          "result": "P",
+          "col": "16",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553054",
+          "result": "P",
+          "col": "17",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553055",
+          "result": "B",
+          "col": "18",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553056",
+          "result": "B",
+          "col": "19",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553057",
+          "result": "B",
+          "col": "20",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553058",
+          "result": "B",
+          "col": "21",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553059",
+          "result": "P",
+          "col": "22",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553060",
+          "result": "T",
+          "col": "23",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553061",
+          "result": "B",
+          "col": "24",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553062",
+          "result": "B",
+          "col": "25",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2553063",
+          "result": "P",
+          "col": "26",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2553064",
+          "result": "B",
+          "col": "27",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2553065",
+          "result": "P",
+          "col": "28",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553066",
+          "result": "P",
+          "col": "29",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553067",
+          "result": "B",
+          "col": "30",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553068",
+          "result": "B",
+          "col": "31",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553069",
+          "result": "P",
+          "col": "32",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553070",
+          "result": "B",
+          "col": "33",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2553071",
+          "result": "T",
+          "col": "34",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2553072",
+          "result": "B",
+          "col": "35",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2553073",
+          "result": "B",
+          "col": "36",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2553074",
+          "result": "P",
+          "col": "37",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2553075",
+          "result": "B",
+          "col": "38",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2553076",
+          "result": "B",
+          "col": "39",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2553077",
+          "result": "P",
+          "col": "40",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2553078",
+          "result": "P",
+          "col": "41",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2553079",
+          "result": "T",
+          "col": "42",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2553080",
+          "result": "P",
+          "col": "43",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2553081",
+          "result": "T",
+          "col": "44",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2553082",
+          "result": "T",
+          "col": "45",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2553083",
+          "result": "B",
+          "col": "46",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2553084",
+          "result": "B",
+          "col": "47",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2553085",
+          "result": "B",
+          "col": "48",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        },
+        {
+          "id_sa_game": "2553086",
+          "result": "P",
+          "col": "49",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2553087",
+          "result": "P",
+          "col": "50",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2553088",
+          "result": "P",
+          "col": "51",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2553089",
+          "result": "P",
+          "col": "52",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        },
+        {
+          "id_sa_game": "2553090",
+          "result": "B",
+          "col": "53",
+          "row": "2",
+          "date": "2026-12-16 13:09:16"
+        }
+      ]
+    },
+    "room_3": {
+      "room": 3,
+      "formulas": {
+        "formula_1": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            }
+          ],
+          "percen_win": 80
+        },
+        "formula_2": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 1,
+          "history_graph": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "percen_win": 100
+        },
+        "formula_3": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            }
+          ],
+          "percen_win": 80
+        },
+        "formula_4": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 3
+            }
+          ],
+          "percen_win": 100
+        },
+        "formula_5": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 3
+            }
+          ],
+          "percen_win": 100
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2751643",
+          "result": "B",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2751644",
+          "result": "B",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2751645",
+          "result": "T",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2751646",
+          "result": "B",
+          "col": "4",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2751647",
+          "result": "P",
+          "col": "5",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2751648",
+          "result": "B",
+          "col": "6",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2751649",
+          "result": "T",
+          "col": "7",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2751650",
+          "result": "T",
+          "col": "8",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2751651",
+          "result": "P",
+          "col": "9",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2751652",
+          "result": "P",
+          "col": "10",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2751653",
+          "result": "P",
+          "col": "11",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2751654",
+          "result": "P",
+          "col": "12",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2751655",
+          "result": "B",
+          "col": "13",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2751656",
+          "result": "P",
+          "col": "14",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2751657",
+          "result": "B",
+          "col": "15",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2751658",
+          "result": "B",
+          "col": "16",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2751659",
+          "result": "B",
+          "col": "17",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2751660",
+          "result": "T",
+          "col": "18",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2751661",
+          "result": "T",
+          "col": "19",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2751662",
+          "result": "P",
+          "col": "20",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2751663",
+          "result": "B",
+          "col": "21",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2751664",
+          "result": "P",
+          "col": "22",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2751665",
+          "result": "B",
+          "col": "23",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        }
+      ]
+    },
+    "room_4": {
+      "room": 4,
+      "formulas": {
+        "formula_1": {
+          "raw": ""
+        },
+        "formula_2": {
+          "raw": ""
+        },
+        "formula_3": {
+          "raw": ""
+        },
+        "formula_4": {
+          "raw": ""
+        },
+        "formula_5": {
+          "raw": ""
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2544282",
+          "result": "T",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2544283",
+          "result": "B",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2544284",
+          "result": "P",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        }
+      ]
+    },
+    "room_5": {
+      "room": 5,
+      "formulas": {
+        "formula_1": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "percen_win": 100
+        },
+        "formula_2": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 0,
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            }
+          ],
+          "history_graph": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "percen_win": 80
+        },
+        "formula_3": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "percen_win": 80
+        },
+        "formula_4": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "percen_win": 80
+        },
+        "formula_5": {
+          "status_room": "1",
+          "next_step": "0",
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "percen_win": 80
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2538177",
+          "result": "B",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2538178",
+          "result": "T",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2538179",
+          "result": "P",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2538180",
+          "result": "P",
+          "col": "4",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2538181",
+          "result": "P",
+          "col": "5",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2538182",
+          "result": "P",
+          "col": "6",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2538183",
+          "result": "T",
+          "col": "7",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2538184",
+          "result": "B",
+          "col": "8",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2538185",
+          "result": "P",
+          "col": "9",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2538186",
+          "result": "P",
+          "col": "10",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2538187",
+          "result": "B",
+          "col": "11",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2538188",
+          "result": "B",
+          "col": "12",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2538189",
+          "result": "P",
+          "col": "13",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2538190",
+          "result": "P",
+          "col": "14",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2538191",
+          "result": "B",
+          "col": "15",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2538192",
+          "result": "T",
+          "col": "16",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        }
+      ]
+    },
+    "room_6": {
+      "room": 6,
+      "formulas": {
+        "formula_1": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 1,
+          "history_graph": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "percen_win": 95
+        },
+        "formula_2": {
+          "status_room": "1",
+          "next_step": "0",
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "tob_current": 0,
+          "history_graph": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "percen_win": 90
+        },
+        "formula_3": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 1,
+          "history_graph": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            }
+          ],
+          "percen_win": 94
+        },
+        "formula_4": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 1,
+          "history_graph": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 87
+        },
+        "formula_5": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 1,
+          "history_graph": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 88
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2687274",
+          "result": "B",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2687275",
+          "result": "P",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2687276",
+          "result": "B",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2687277",
+          "result": "P",
+          "col": "4",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2687278",
+          "result": "P",
+          "col": "5",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2687279",
+          "result": "B",
+          "col": "6",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2687280",
+          "result": "P",
+          "col": "7",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2687281",
+          "result": "P",
+          "col": "8",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2687282",
+          "result": "B",
+          "col": "9",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2687283",
+          "result": "P",
+          "col": "10",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2687284",
+          "result": "B",
+          "col": "11",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2687285",
+          "result": "P",
+          "col": "12",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2687286",
+          "result": "B",
+          "col": "13",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2687287",
+          "result": "P",
+          "col": "14",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2687288",
+          "result": "B",
+          "col": "15",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2687289",
+          "result": "B",
+          "col": "16",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2687290",
+          "result": "P",
+          "col": "17",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2687291",
+          "result": "P",
+          "col": "18",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2687292",
+          "result": "P",
+          "col": "19",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2687293",
+          "result": "B",
+          "col": "20",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2687294",
+          "result": "B",
+          "col": "21",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2687295",
+          "result": "B",
+          "col": "22",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2687296",
+          "result": "B",
+          "col": "23",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2687297",
+          "result": "B",
+          "col": "24",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2687298",
+          "result": "B",
+          "col": "25",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2687299",
+          "result": "B",
+          "col": "26",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2687300",
+          "result": "B",
+          "col": "27",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2687301",
+          "result": "P",
+          "col": "28",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2687302",
+          "result": "B",
+          "col": "29",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2687303",
+          "result": "P",
+          "col": "30",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2687304",
+          "result": "P",
+          "col": "31",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2687305",
+          "result": "B",
+          "col": "32",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2687306",
+          "result": "P",
+          "col": "33",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2687307",
+          "result": "P",
+          "col": "34",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2687308",
+          "result": "P",
+          "col": "35",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2687309",
+          "result": "P",
+          "col": "36",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        },
+        {
+          "id_sa_game": "2687310",
+          "result": "B",
+          "col": "37",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2687311",
+          "result": "T",
+          "col": "38",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2687312",
+          "result": "B",
+          "col": "39",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2687313",
+          "result": "T",
+          "col": "40",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2687314",
+          "result": "P",
+          "col": "41",
+          "row": "2",
+          "date": "2026-12-16 13:09:14"
+        },
+        {
+          "id_sa_game": "2687315",
+          "result": "B",
+          "col": "42",
+          "row": "2",
+          "date": "2026-12-16 13:09:15"
+        }
+      ]
+    },
+    "room_7": {
+      "room": 7,
+      "formulas": {
+        "formula_1": {
+          "status_room": "1",
+          "next_step": 0,
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 100
+        },
+        "formula_2": {
+          "status_room": "1",
+          "next_step": "2",
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            }
+          ],
+          "tob_current": 1,
+          "history_graph": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "percen_win": 100
+        },
+        "formula_3": {
+          "status_room": "1",
+          "next_step": 0,
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 100
+        },
+        "formula_4": {
+          "status_room": "1",
+          "next_step": 0,
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 90
+        },
+        "formula_5": {
+          "status_room": "1",
+          "next_step": 0,
+          "tob_current": 0,
+          "history_graph": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            }
+          ],
+          "percen_win": 100
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2553124",
+          "result": "P",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:04"
+        },
+        {
+          "id_sa_game": "2553125",
+          "result": "P",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2553126",
+          "result": "B",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2553127",
+          "result": "B",
+          "col": "4",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2553128",
+          "result": "B",
+          "col": "5",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2553129",
+          "result": "P",
+          "col": "6",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2553130",
+          "result": "B",
+          "col": "7",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2553131",
+          "result": "B",
+          "col": "8",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2553132",
+          "result": "B",
+          "col": "9",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2553133",
+          "result": "P",
+          "col": "10",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553134",
+          "result": "B",
+          "col": "11",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553135",
+          "result": "P",
+          "col": "12",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553136",
+          "result": "B",
+          "col": "13",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2553137",
+          "result": "B",
+          "col": "14",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553138",
+          "result": "B",
+          "col": "15",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553139",
+          "result": "B",
+          "col": "16",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553140",
+          "result": "T",
+          "col": "17",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553141",
+          "result": "P",
+          "col": "18",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2553142",
+          "result": "P",
+          "col": "19",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553143",
+          "result": "T",
+          "col": "20",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553144",
+          "result": "P",
+          "col": "21",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553145",
+          "result": "P",
+          "col": "22",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2553146",
+          "result": "P",
+          "col": "23",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2553147",
+          "result": "T",
+          "col": "24",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2553148",
+          "result": "T",
+          "col": "25",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2553149",
+          "result": "T",
+          "col": "26",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553150",
+          "result": "P",
+          "col": "27",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553151",
+          "result": "B",
+          "col": "28",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2553152",
+          "result": "P",
+          "col": "29",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        }
+      ]
+    },
+    "room_8": {
+      "room": 8,
+      "formulas": {
+        "formula_1": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 2,
+          "history_graph": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            }
+          ],
+          "percen_win": 78
+        },
+        "formula_2": {
+          "status_room": "1",
+          "next_step": "0",
+          "history_status": [
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 3
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            }
+          ],
+          "tob_current": 0,
+          "history_graph": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "percen_win": 100
+        },
+        "formula_3": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 4,
+          "history_graph": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            }
+          ],
+          "percen_win": 82
+        },
+        "formula_4": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 4,
+          "history_graph": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 1
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            }
+          ],
+          "percen_win": 85
+        },
+        "formula_5": {
+          "status_room": "1",
+          "next_step": "2",
+          "tob_current": 4,
+          "history_graph": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "history_status": [
+            {
+              "status": "loss",
+              "tob": "-"
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 2
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "win",
+              "tob": 0
+            },
+            {
+              "status": "loss",
+              "tob": "-"
+            }
+          ],
+          "percen_win": 82
+        }
+      },
+      "beadRoad": [
+        {
+          "id_sa_game": "2823659",
+          "result": "B",
+          "col": "1",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2823660",
+          "result": "B",
+          "col": "2",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2823661",
+          "result": "B",
+          "col": "3",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2823662",
+          "result": "B",
+          "col": "4",
+          "row": "2",
+          "date": "2026-12-16 13:09:05"
+        },
+        {
+          "id_sa_game": "2823663",
+          "result": "B",
+          "col": "5",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2823664",
+          "result": "P",
+          "col": "6",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2823665",
+          "result": "B",
+          "col": "7",
+          "row": "2",
+          "date": "2026-12-16 13:09:06"
+        },
+        {
+          "id_sa_game": "2823666",
+          "result": "P",
+          "col": "8",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2823667",
+          "result": "P",
+          "col": "9",
+          "row": "2",
+          "date": "2026-12-16 13:09:07"
+        },
+        {
+          "id_sa_game": "2823668",
+          "result": "B",
+          "col": "10",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2823669",
+          "result": "B",
+          "col": "11",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2823670",
+          "result": "P",
+          "col": "12",
+          "row": "2",
+          "date": "2026-12-16 13:09:08"
+        },
+        {
+          "id_sa_game": "2823671",
+          "result": "P",
+          "col": "13",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2823672",
+          "result": "P",
+          "col": "14",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2823673",
+          "result": "B",
+          "col": "15",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2823674",
+          "result": "B",
+          "col": "16",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2823675",
+          "result": "P",
+          "col": "17",
+          "row": "2",
+          "date": "2026-12-16 13:09:09"
+        },
+        {
+          "id_sa_game": "2823676",
+          "result": "P",
+          "col": "18",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2823677",
+          "result": "P",
+          "col": "19",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2823678",
+          "result": "B",
+          "col": "20",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2823679",
+          "result": "T",
+          "col": "21",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2823680",
+          "result": "B",
+          "col": "22",
+          "row": "2",
+          "date": "2026-12-16 13:09:10"
+        },
+        {
+          "id_sa_game": "2823681",
+          "result": "B",
+          "col": "23",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2823682",
+          "result": "P",
+          "col": "24",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2823683",
+          "result": "T",
+          "col": "25",
+          "row": "2",
+          "date": "2026-12-16 13:09:11"
+        },
+        {
+          "id_sa_game": "2823684",
+          "result": "T",
+          "col": "26",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2823685",
+          "result": "B",
+          "col": "27",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2823686",
+          "result": "P",
+          "col": "28",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2823687",
+          "result": "P",
+          "col": "29",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2823688",
+          "result": "T",
+          "col": "30",
+          "row": "2",
+          "date": "2026-12-16 13:09:12"
+        },
+        {
+          "id_sa_game": "2823689",
+          "result": "B",
+          "col": "31",
+          "row": "2",
+          "date": "2026-12-16 13:09:13"
+        }
+      ]
+    }
+  }
+}
